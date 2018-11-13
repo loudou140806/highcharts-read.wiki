@@ -57,9 +57,8 @@ Wrap a method with extended functionality, preserving the original function.
 ## H.getTZOffset (timestamp)获取与0点的时间偏移
 Get the time zone offset based on the current timezone information as set in the global options.
 ## H.dateFormat(format, timestamp, capitalize) 
-Formats a JavaScript date timestamp (milliseconds since Jan 1st 1970) into a human readable date string. The format is a subset of the formats for PHP's
-`                       
-//-- Day
+Formats a JavaScript date timestamp (milliseconds since Jan 1st 1970) into a human readable date string. The format is a subset of the formats for PHP.
+`                       //-- Day
                         // Short weekday, like 'Mon'
                         'a': shortWeekdays ?
                             shortWeekdays[day] : langWeekdays[day].substr(0, 3),
@@ -106,4 +105,15 @@ Formats a JavaScript date timestamp (milliseconds since Jan 1st 1970) into a hum
                         'S': pad(date.getSeconds()),
                         // Milliseconds (naming from Ruby)
                         'L': pad(Math.round(timestamp % 1000), 3)
+`
+## H.formatSingle(format,val)
+Format a single variable. Similar to sprintf, without the % prefix.
+## H.format
+Format a string according to a subset of the rules of Python's String.format method.
+`
+var s = Highcharts.format(
+  The {color} fox was {len:.2f} feet long',
+ { color: 'red', len: Math.PI }
+ );
+ // => The red fox was 3.14 feet long
 `
