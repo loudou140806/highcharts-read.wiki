@@ -58,7 +58,7 @@ Wrap a method with extended functionality, preserving the original function.
 Get the time zone offset based on the current timezone information as set in the global options.
 ## H.dateFormat(format, timestamp, capitalize) 
 Formats a JavaScript date timestamp (milliseconds since Jan 1st 1970) into a human readable date string. The format is a subset of the formats for PHP's
-`
+`                       
 //-- Day
                         // Short weekday, like 'Mon'
                         'a': shortWeekdays ?
@@ -70,7 +70,6 @@ Formats a JavaScript date timestamp (milliseconds since Jan 1st 1970) into a hum
                         // Day of the month, 1 through 31
                         'e': pad(dayOfMonth, 2, ' '),
                         'w': day,
-
                         // Week (none implemented)
                         //'W': weekNumber(),
 
