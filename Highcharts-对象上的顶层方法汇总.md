@@ -48,3 +48,63 @@ Set CSS on a given element.
 Utility function to create an HTML element with attributes and styles.
 ## H.extendClass(parent, members)
 Extend a prototyped class by new members.
+## H.pad (number, length, padder)
+Left-pad a string to a given length by adding a character repetetively.
+eg.  `a(3, 3, '-')
+"--3"`
+## H.wrap(obj, method, func)
+Wrap a method with extended functionality, preserving the original function.
+## H.getTZOffset (timestamp)获取与0点的时间偏移
+Get the time zone offset based on the current timezone information as set in the global options.
+## H.dateFormat(format, timestamp, capitalize) 
+Formats a JavaScript date timestamp (milliseconds since Jan 1st 1970) into a human readable date string. The format is a subset of the formats for PHP's
+`
+//-- Day
+                        // Short weekday, like 'Mon'
+                        'a': shortWeekdays ?
+                            shortWeekdays[day] : langWeekdays[day].substr(0, 3),
+                        // Long weekday, like 'Monday'
+                        'A': langWeekdays[day],
+                        // Two digit day of the month, 01 to 31
+                        'd': pad(dayOfMonth),
+                        // Day of the month, 1 through 31
+                        'e': pad(dayOfMonth, 2, ' '),
+                        'w': day,
+
+                        // Week (none implemented)
+                        //'W': weekNumber(),
+
+                        //-- Month
+                        // Short month, like 'Jan'
+                        'b': lang.shortMonths[month],
+                        // Long month, like 'January'
+                        'B': lang.months[month],
+                        // Two digit month number, 01 through 12
+                        'm': pad(month + 1),
+
+                        //-- Year
+                        // Two digits year, like 09 for 2009
+                        'y': fullYear.toString().substr(2, 2),
+                        // Four digits year, like 2009
+                        'Y': fullYear,
+
+                        //-- Time
+                        // Two digits hours in 24h format, 00 through 23
+                        'H': pad(hours),
+                        // Hours in 24h format, 0 through 23
+                        'k': hours,
+                        // Two digits hours in 12h format, 00 through 11
+                        'I': pad((hours % 12) || 12),
+                        // Hours in 12h format, 1 through 12
+                        'l': (hours % 12) || 12,
+                        // Two digits minutes, 00 through 59
+                        'M': pad(date[D.hcGetMinutes]()),
+                        // Upper case AM or PM
+                        'p': hours < 12 ? 'AM' : 'PM',
+                        // Lower case AM or PM
+                        'P': hours < 12 ? 'am' : 'pm',
+                        // Two digits seconds, 00 through  59
+                        'S': pad(date.getSeconds()),
+                        // Milliseconds (naming from Ruby)
+                        'L': pad(Math.round(timestamp % 1000), 3)
+`
