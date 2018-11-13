@@ -117,3 +117,9 @@ var s = Highcharts.format(
  );
  // => The red fox was 3.14 feet long
 `
+## H.getMagnitude(num)获取数字的位数
+Get the magnitude of a number.
+##  H.normalizeTickInterval(interval, multiples, magnitude, allowDecimals, hasTickAmount)
+Take an interval and normalize it to multiples of round numbers.
+##  H.stableSort (arr, sortFunction)
+Sort an object array and keep the order of equal items. The ECMAScript standard does not specify the behaviour when items are equal. like with regular Array.prototype.sort.
