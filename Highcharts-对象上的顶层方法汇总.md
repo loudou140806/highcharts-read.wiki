@@ -133,3 +133,27 @@ Utility method that destroys any SVGElement instances that are properties on the
 Discard a HTML element by moving it to the bin and delete.
 ## H.correctFloat(num, prec)
 Fix JS round off float errors.
+## H.setAnimation(animation, chart)
+Set the global animation to either a given value, or fall back to the given chart's animation option.
+## H.animObject(animation)
+Get the animation in object form, where a disabled animation is always returned as `{ duration: 0 }`.
+`
+         /**
+         * The time unit lookup
+         */
+        H.timeUnits = {
+            millisecond: 1,
+            second: 1000,
+            minute: 60000,
+            hour: 3600000,
+            day: 24 * 3600000,
+            week: 7 * 24 * 3600000,
+            month: 28 * 24 * 3600000,
+            year: 364 * 24 * 3600000
+        };
+`
+##  H.numberFormat(number, decimals, decimalPoint, thousandsSep)
+* @param {Number} number - The input number to format.
+* @param {Number} decimals - The amount of decimals. A value of -1 preserves the amount in the input number.
+* @param {String} [decimalPoint] - The decimal point, defaults to the one given in the lang options, or a dot.
+* @param {String} [thousandsSep] - The thousands separator, defaults to the one given in the lang options, or a space character.
