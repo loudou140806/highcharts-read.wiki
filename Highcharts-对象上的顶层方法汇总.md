@@ -123,3 +123,13 @@ Get the magnitude of a number.
 Take an interval and normalize it to multiples of round numbers.
 ##  H.stableSort (arr, sortFunction)
 Sort an object array and keep the order of equal items. The ECMAScript standard does not specify the behaviour when items are equal. like with regular Array.prototype.sort.
+## H.arrayMin(data)
+Non-recursive method to find the lowest member of an array. `Math.min` raises a maximum call stack size exceeded error in Chrome when trying to apply more than 150.000 points. This method is slightly slower, but safe.
+## H.arrayMax(data)
+Non-recursive method to find the lowest member of an array. `Math.max` raises a maximum call stack size exceeded error in Chrome when trying to apply more than 150.000 points. This method is slightly slower, but safe.
+## H.destroyObjectProperties(obj, except)
+Utility method that destroys any SVGElement instances that are properties on the given object. It loops all properties and invokes destroy if there is a destroy method. The property is then delete.
+## H.discardElement(element)
+Discard a HTML element by moving it to the bin and delete.
+## H.correctFloat(num, prec)
+Fix JS round off float errors.
