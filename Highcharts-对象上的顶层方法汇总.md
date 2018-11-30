@@ -157,3 +157,21 @@ Get the animation in object form, where a disabled animation is always returned 
 * @param {Number} decimals - The amount of decimals. A value of -1 preserves the amount in the input number.
 * @param {String} [decimalPoint] - The decimal point, defaults to the one given in the lang options, or a dot.
 * @param {String} [thousandsSep] - The thousands separator, defaults to the one given in the lang options, or a space character.
+## H.getStyle(el, prop, toInt) 
+Get the computed CSS value for given element and property, only for numerical properties. For width and height, the dimension of the inner box (excluding padding) is returned. Used for fitting the chart within the container.
+## H.inArray(item. arr)
+Search for an item in an array. return the index of item in the array.
+## H.grep(arr, callback)
+Filter a array by a callback. similar to `Array.filter`
+## H.find(arr, callback)
+Return the value of the first element in the array that satisfies the provided testing function.similar to [].find
+## H.map(arr,  fn)
+Map an array by a callback.similar to [].map
+## H.offset
+Get the element's offset position, corrected for `overflow: auto`.
+## H.stop(el, prop)
+Stop running animation. @todo A possible extension to this would be to stop a single property, when we want to continue animating others. Then assign the prop to the timer in the Fx.run method, and check for the prop here. This would be an improvement in all cases where we stop the animation from .attr. Instead of stopping everything, we can just stop the actual attributes we're setting.
+## H.each(arr, fn, ctx)
+` H.each = function(arr, fn, ctx) { // modern browsers`
+            `return Array.prototype.forEach.call(arr, fn, ctx);`
+        `};`
