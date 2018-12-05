@@ -1,5 +1,6 @@
 # 1. Highcharts对象上的方法
   Highcharts 简写为H
+# compatibility section
 ## H.error
 Provide error messages for debugging, with links to online explanation. This function can be overridden to provide custom error handling.[error code](https://github.com/highcharts/highcharts/blob/master/errors/errors.xml)
 
@@ -175,3 +176,18 @@ Stop running animation. @todo A possible extension to this would be to stop a si
 ` H.each = function(arr, fn, ctx) { // modern browsers`
             `return Array.prototype.forEach.call(arr, fn, ctx);`
         `};`
+## H.objectEach(obj, fn, ctx)
+Iterate over object key pairs in an object.
+## H.addEvent(el, type, fn)
+Add an event listener.
+## H.removeEvent(el, type, fn)
+Remove an event that was added with {@link Highcharts#addEvent}.
+## H.fireEvent(el, type, eventArguments,defaultFunction )
+Fire an event
+## H.animate(el, params, opt)
+An animation configuration. Animation configurations can also be defined as booleans, where `false` turns off animation and `true` defaults to a duration of 500ms.(but I see it's 400ms in source code)
+## H.seriesType(type, parent, options, props, pointProps)
+Factory to create new series prototypes.
+## H.uniqueKey
+Get a unique key for using in internal element id's and pointers. The key is composed of a random hash specific to this Highcharts instance, and a counter.
+`var id = H.uniqueKey(); // => 'highcharts-x45f6hp-0'`
